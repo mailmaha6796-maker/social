@@ -123,6 +123,7 @@
     .headshot {
       order: 2;
       width: 100%;
+      height: auto;
       aspect-ratio: 4 / 5;
       object-fit: cover;
       object-position: center top;
@@ -172,7 +173,7 @@
     .arrow { font-size: 16px; line-height: 1; }
     .stats {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 22px;
       margin-top: 66px;
       padding-top: 23px;
@@ -424,7 +425,7 @@
     }
     @media (max-width: 860px) {
       .hero-inner { grid-template-columns: 1fr; gap: 32px; }
-      .headshot { order: -1; width: 150px; aspect-ratio: 1 / 1; border-radius: 50%; }
+      .headshot { order: -1; width: 112px; height: 112px; aspect-ratio: 1 / 1; border-radius: 50%; }
     }
     @media (max-width: 760px) {
       :root { --page: min(100% - 36px, 600px); }
@@ -434,7 +435,7 @@
       .nav-links .nav-cta { padding: 8px 13px; }
       .hero { min-height: auto; padding: 56px 0 56px; }
       .hero-copy { font-size: 14px; }
-      .stats { gap: 12px; margin-top: 48px; }
+      .stats { grid-template-columns: repeat(2, 1fr); gap: 22px 16px; margin-top: 48px; }
       .stat span { font-size: 10px; }
       .section { padding: 72px 0; }
       .section-heading { align-items: start; flex-direction: column; gap: 15px; margin-bottom: 34px; }
@@ -472,9 +473,6 @@
       .nav { justify-content: center; }
       .nav-links { justify-content: center; gap: 12px; }
       .wordmark { font-size: 16px; width: 100%; text-align: center; }
-      .stats { grid-template-columns: 1fr; gap: 16px; }
-      .stat { display: flex; align-items: baseline; gap: 12px; }
-      .stat strong { min-width: 92px; }
       .hero-actions .button { width: 100%; }
       .contact-row { align-items: flex-start; flex-direction: column; }
       .contact-actions { gap: 14px; }
@@ -511,9 +509,10 @@
             <a class="button secondary" href="https://www.linkedin.com/in/mahalakshmi-ramasubramanian-053a75186/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arrow">↗</span></a>
           </div>
           <div class="stats" aria-label="Selected results">
-            <div class="stat"><strong>9.6M+</strong><span>Views on Single Viral Styling Short</span></div>
-            <div class="stat"><strong>9</strong><span>Leading Retail &amp; Apparel Brands</span></div>
-            <div class="stat"><strong>64+</strong><span>Featured Campaigns &amp; Films</span></div>
+            <div class="stat"><strong>1000+</strong><span>Reels and Featured Campaigns</span></div>
+            <div class="stat"><strong>9</strong><span>Leading Retail &amp; Fashion Brands</span></div>
+            <div class="stat"><strong>30M+</strong><span>Views across portfolio</span></div>
+            <div class="stat"><strong>600,000+</strong><span>Followers growth</span></div>
           </div>
         </div>
         <img class="headshot" src="headshot.jpg" alt="Portrait of Mahalakshmi R" width="600" height="750" fetchpriority="high">
@@ -535,6 +534,8 @@
             <li>Pothys</li>
             <li>Saratha’s <small>— Trichy</small></li>
             <li>Sri Ganapathy Mart <small>— Coimbatore</small></li>
+            <li>Daughters of Pothys</li>
+            <li>Pillars of Pothys</li>
           </ul>
         </article>
         <article class="roster-card">
@@ -545,11 +546,9 @@
           </ul>
         </article>
         <article class="roster-card">
-          <h3>Brand Properties &amp; Jewelry</h3>
+          <h3>Jewelry</h3>
           <ul>
-            <li>Pothys Swarnamahal Digi Gold</li>
-            <li>Daughters of Pothys</li>
-            <li>Pillars of Pothys</li>
+            <li>Pothys Swarna Mahal Digi Gold</li>
           </ul>
         </article>
       </div>
@@ -595,17 +594,17 @@
     <section class="section page" id="campaigns">
       <div class="section-heading campaign-intro">
         <div>
-          <div class="eyebrow">Selected work · 73 films</div>
+          <div class="eyebrow">Selected work · 73 of 1000+ reels</div>
           <h2 class="serif">Campaigns &amp; moving image.</h2>
           <div class="filters" role="group" aria-label="Filter campaigns">
-            <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All Work (73)</button>
+            <button class="filter-button" type="button" data-filter="all" aria-pressed="true">Featured Reels (73)</button>
             <button class="filter-button" type="button" data-filter="flagship" aria-pressed="false">Flagship &amp; Festive</button>
             <button class="filter-button" type="button" data-filter="heritage" aria-pressed="false">Heritage &amp; YouTube</button>
             <button class="filter-button" type="button" data-filter="menswear" aria-pressed="false">Menswear</button>
             <button class="filter-button" type="button" data-filter="regional" aria-pressed="false">Regional Retail</button>
           </div>
         </div>
-        <p>Short-form storytelling shaped for cultural relevance, brand affinity and discovery.</p>
+        <p>A curated selection from 1000+ reels created. Short-form storytelling shaped for cultural relevance, brand affinity and discovery.</p>
       </div>
       <div id="campaign-list"></div>
     </section>
@@ -637,7 +636,7 @@
         category: "flagship",
         categoryLabel: "Flagship & Festive",
         scope: "Creative Ideation, Script Writing, Pre-Production, On-Set Direction, Post-Production & Meta Boosting",
-        brief: "High-production seasonal and festive tentpole films crafted to capture cultural emotion, showcase apparel collections, and drive peak retail footfall.",
+        brief: "High-production seasonal and festive tentpole reels crafted to capture cultural emotion, showcase apparel collections, and drive peak retail footfall.",
         videos: [
           { url: "https://www.instagram.com/reel/Dd3ZZ1FTFXg/", label: "Diwali Campaign" },
           { url: "https://www.instagram.com/reel/Ddf84KtzHi-/", label: "Dussehra Campaign" },
@@ -711,7 +710,7 @@
       },
       {
         number: "05",
-        title: "Pothys Swarnamahal Digi Gold",
+        title: "Pothys Swarna Mahal Digi Gold",
         category: "flagship",
         categoryLabel: "Flagship & Festive",
         scope: "Creative Ideation, Script Writing, Direction, Pre & Post-Production, Publishing & Meta Boosting",
