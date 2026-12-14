@@ -1,715 +1,834 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Mahalakshmi R — Head of Social Media &amp; Brand Strategy</title>
-  <link rel="preconnect" href="https://googleapis.com" />
-  <link rel="preconnect" href="https://gstatic.com" crossorigin />
-  <link href="https://googleapis.com" rel="stylesheet" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF9F6">
+  <meta name="description" content="Creative direction, social storytelling and brand strategy for leading fashion and retail brands.">
+  <title>[YOUR NAME] — Social Media & Brand Strategy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #FAF9F6;
-      --surface: #F3F1ED;
-      --card: #FFFFFF;
-      --text: #1A1A1A;
-      --muted: #5C5A55;
-      --border: #E5E2DC;
-      --accent: #8C734B;
-      --accent-soft: #F4EFE6;
+      color-scheme: light;
+      --paper: #FAF9F6;
+      --ink: #1A1A1A;
+      --muted: #716E68;
+      --line: #E5E2DC;
+      --sand: #F3F1ED;
+      --gold: #8C734B;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", Arial, sans-serif;
+      --page: min(1200px, calc(100% - 64px));
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      overflow-x: hidden;
-    }
-
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
     body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.6;
-      overflow-x: hidden;
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
-
-    h1, h2, h3, .serif {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .page { width: var(--page); margin-inline: auto; }
+    .eyebrow, .small-label {
+      color: var(--gold);
+      font-size: 10px;
       font-weight: 600;
-      letter-spacing: -0.01em;
+      letter-spacing: .16em;
+      line-height: 1.5;
+      text-transform: uppercase;
     }
-
-    .container {
-      width: 100%;
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 0 24px;
+    .serif { font-family: var(--serif); font-weight: 500; }
+    .section { padding: 110px 0; border-top: 1px solid var(--line); }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 48px;
+    }
+    .section-heading h2 {
+      max-width: 700px;
+      margin: 10px 0 0;
+      font: 500 clamp(42px, 6vw, 68px)/.98 var(--serif);
+      letter-spacing: -.035em;
+    }
+    .section-heading p {
+      max-width: 330px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
     }
 
     /* Navigation */
-    header {
+    .nav-wrap {
       position: sticky;
+      z-index: 20;
       top: 0;
-      z-index: 100;
-      background: rgba(250, 249, 246, 0.94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(229, 226, 220, .85);
+      background: rgba(250, 249, 246, .94);
+      backdrop-filter: blur(14px);
     }
-
-    .nav-inner {
+    .nav {
+      width: var(--page);
+      min-height: 76px;
+      margin-inline: auto;
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      height: 68px;
-      gap: 12px;
-    }
-
-    .brand-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--text);
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
       gap: 24px;
     }
-
+    .wordmark {
+      font: 600 18px/1 var(--serif);
+      letter-spacing: .04em;
+      white-space: nowrap;
+    }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
     .nav-links a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 0.875rem;
-      font-weight: 500;
-      transition: color 0.2s;
+      color: #55524D;
+      font-size: 11px;
+      transition: color .2s ease;
     }
-
-    .nav-links a:hover { color: var(--text); }
-
-    .nav-cta {
-      background: var(--text);
-      color: #FFF !important;
-      padding: 9px 18px;
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links .nav-cta {
+      padding: 11px 18px;
+      border: 1px solid var(--ink);
       border-radius: 999px;
-      font-size: 0.82rem !important;
-      white-space: nowrap;
+      color: var(--ink);
     }
 
-    .nav-cta:hover { background: var(--accent); }
-
-    /* Hero with Headshot */
+    /* Hero */
     .hero {
-      padding: 64px 0 64px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero-grid {
+      min-height: 660px;
       display: grid;
-      grid-template-columns: 1.35fr 0.85fr;
-      gap: 48px;
       align-items: center;
+      padding: 96px 0 70px;
     }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 16px;
-    }
-
+    .hero-content { max-width: 930px; }
     .hero h1 {
-      font-size: clamp(2.4rem, 4.6vw, 4.15rem);
-      line-height: 1.08;
-      margin-bottom: 20px;
+      max-width: 930px;
+      margin: 24px 0 22px;
+      font: 500 clamp(58px, 9.5vw, 112px)/.86 var(--serif);
+      letter-spacing: -.045em;
     }
-
-    .hero h1 em {
-      font-style: italic;
-      color: var(--accent);
-    }
-
-    .hero-sub {
-      font-size: 1.05rem;
+    .hero h1 em { color: var(--gold); font-weight: 400; }
+    .hero-copy {
+      max-width: 630px;
+      margin: 0;
       color: var(--muted);
-      max-width: 640px;
-      margin-bottom: 28px;
-      font-weight: 300;
+      font-size: 15px;
+      line-height: 1.85;
     }
-
-    .hero-portrait-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      max-width: 380px;
-      width: 100%;
-      justify-self: end;
-    }
-
-    .hero-portrait-wrap {
-      width: 100%;
-      aspect-ratio: 4 / 4.4;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #EAE6DF;
-      margin-bottom: 14px;
-    }
-
-    .hero-portrait-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-    }
-
-    .portrait-caption {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 4px 4px 2px;
-    }
-
-    .portrait-caption strong {
-      display: block;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .portrait-caption span {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .status-dot {
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button {
       display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: #2E6F40;
-      background: #E8F3EC;
-      padding: 5px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .status-dot::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #2E6F40;
-    }
-
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      padding: 18px 0;
-      margin-bottom: 28px;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .stat-item strong {
-      display: block;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.65rem;
-      line-height: 1.1;
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .stat-item span {
-      font-size: 0.82rem;
-      color: var(--muted);
-      line-height: 1.35;
-      display: block;
-      margin-top: 4px;
-    }
-
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-flex;
+      min-height: 46px;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 13px 24px;
+      gap: 12px;
+      padding: 12px 19px;
+      border: 1px solid var(--ink);
       border-radius: 999px;
-      font-size: 0.88rem;
+      background: var(--ink);
+      color: #fff;
+      font-size: 11px;
       font-weight: 500;
-      text-decoration: none;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      border: 1px solid var(--text);
+      transition: background .2s ease, color .2s ease, transform .2s ease;
     }
-
-    .btn-primary {
-      background: var(--text);
-      color: #FFF;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--text);
-    }
-
-    .btn-outline:hover {
-      background: var(--surface);
-    }
-
-    /* Section Headings */
-    section {
-      padding: 68px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-header {
-      margin-bottom: 40px;
-    }
-
-    .section-header h2 {
-      font-size: clamp(2rem, 3.6vw, 2.85rem);
-      margin-bottom: 8px;
-      line-height: 1.12;
-    }
-
-    .section-header p {
-      color: var(--muted);
-      max-width: 660px;
-      font-size: 0.98rem;
-    }
-
-    /* Brand Roster */
-    .roster-grid {
+    .button:hover { transform: translateY(-2px); background: var(--gold); border-color: var(--gold); }
+    .button.secondary { background: transparent; color: var(--ink); }
+    .button.secondary:hover { color: #fff; }
+    .arrow { font-size: 16px; line-height: 1; }
+    .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 22px;
+      margin-top: 66px;
+      padding-top: 23px;
+      border-top: 1px solid var(--line);
     }
-
-    .roster-card {
-      background: var(--surface);
-      padding: 26px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+    .stat strong {
+      display: block;
+      margin-bottom: 4px;
+      font: 500 clamp(26px, 3.4vw, 38px)/1 var(--serif);
     }
+    .stat span { color: var(--muted); font-size: 10px; letter-spacing: .03em; }
 
-    .roster-card h3 {
-      font-size: 1.35rem;
-      margin-bottom: 14px;
-      color: var(--accent);
-    }
-
-    .roster-list {
-      list-style: none;
-    }
-
-    .roster-list li {
-      padding: 9px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.94rem;
-      font-weight: 500;
-    }
-
-    .roster-list li:last-child { border-bottom: none; }
-
-    /* Capabilities — 5-Card Responsive Layout */
-    .cap-grid {
+    /* Brand roster */
+    .roster-grid {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 20px;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
     }
-
-    .cap-card {
-      background: var(--card);
-      padding: 26px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      grid-column: span 2;
+    .roster-card {
+      min-height: 210px;
+      padding: 27px 28px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
     }
-
-    .cap-card:nth-child(4),
-    .cap-card:nth-child(5) {
-      grid-column: span 3;
-    }
-
-    .cap-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-
-    .cap-card h3 {
-      font-size: 1.32rem;
-      margin-bottom: 10px;
-      line-height: 1.25;
-    }
-
-    .cap-card p {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    /* Filter Tabs */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 44px;
-    }
-
-    .filter-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 9px 18px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s;
-      white-space: nowrap;
-    }
-
-    .filter-btn:hover {
-      border-color: var(--text);
-      color: var(--text);
-    }
-
-    .filter-btn.active {
-      background: var(--text);
-      color: #FFF;
-      border-color: var(--text);
-    }
-
-    /* Campaign Sections */
-    .campaign-block {
-      margin-bottom: 64px;
-      padding-bottom: 52px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .campaign-block:last-child {
-      border-bottom: none;
-      margin-bottom: 0;
-      padding-bottom: 0;
-    }
-
-    .campaign-block.hidden { display: none; }
-
-    .campaign-meta {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .campaign-title-wrap h3 {
-      font-size: clamp(1.65rem, 3vw, 2.05rem);
-      line-height: 1.18;
-    }
-
-    .scope-pill {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid #DFD3BE;
-      font-size: 0.76rem;
+    .roster-card h3 {
+      margin: 0 0 20px;
+      color: var(--gold);
+      font-size: 10px;
       font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 6px;
-      letter-spacing: 0.02em;
+      letter-spacing: .13em;
+      text-transform: uppercase;
     }
-
-    .campaign-brief {
-      color: var(--muted);
-      max-width: 780px;
-      font-size: 0.94rem;
-      margin-bottom: 26px;
+    .roster-card ul { margin: 0; padding: 0; list-style: none; }
+    .roster-card li {
+      margin: 0 0 8px;
+      font: 500 23px/1.1 var(--serif);
     }
+    .roster-card li:last-child { margin-bottom: 0; }
 
-    /* Video Grid */
+    /* Capabilities */
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line);
+    }
+    .workflow article { padding: 24px 24px 0 0; }
+    .workflow article + article { padding-left: 24px; border-left: 1px solid var(--line); }
+    .step-number { color: var(--gold); font: 500 28px/1 var(--serif); }
+    .workflow h3 { margin: 23px 0 12px; font: 500 25px/1.08 var(--serif); }
+    .workflow p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+
+    /* Campaigns */
+    .campaign-intro { margin-bottom: 34px; }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 26px;
+    }
+    .filter-button {
+      padding: 10px 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: #625F59;
+      cursor: pointer;
+      font-size: 10px;
+      transition: .2s ease;
+    }
+    .filter-button:hover, .filter-button[aria-pressed="true"] {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #fff;
+    }
+    .campaign {
+      padding: 38px 0 44px;
+      border-top: 1px solid var(--line);
+    }
+    .campaign[hidden] { display: none; }
+    .campaign-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(230px, .7fr);
+      align-items: start;
+      gap: 40px;
+      margin-bottom: 25px;
+    }
+    .campaign-title-line { display: flex; align-items: baseline; gap: 14px; }
+    .campaign-number { color: var(--gold); font: 500 18px/1 var(--serif); }
+    .campaign h3 { margin: 0; font: 500 clamp(28px, 4vw, 40px)/1 var(--serif); }
+    .campaign-meta { margin-top: 12px; color: var(--gold); font-size: 9px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; }
+    .campaign-brief { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.85; }
+    .scope {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 5px 9px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #66625B;
+      font-size: 9px;
+      letter-spacing: .04em;
+    }
     .video-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .video-card {
+      min-width: 0;
+      animation: card-in .45s ease both;
+    }
+    @keyframes card-in {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: var(--sand);
+    }
+    .video-frame iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .video-frame blockquote.instagram-media {
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: var(--sand) !important;
+      overflow: hidden !important;
+    }
+    .video-frame blockquote.instagram-media iframe {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: 100% !important;
+    }
+    .video-name {
+      min-height: 24px;
+      padding-top: 8px;
+      color: #5D5952;
+      font-size: 10px;
+    }
+    .viral-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin: 0 0 8px;
+      padding: 5px 8px;
+      border-radius: 2px;
+      background: var(--gold);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+    .show-all {
+      display: block;
+      margin: 23px auto 0;
+      padding: 11px 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 10px;
+      transition: .2s ease;
+    }
+    .show-all:hover { border-color: var(--gold); color: var(--gold); }
+    .show-all[hidden] { display: none; }
+
+    /* Contact */
+    .contact {
+      padding: 100px 0 50px;
+      border-top: 1px solid var(--line);
+    }
+    .contact h2 {
+      max-width: 800px;
+      margin: 15px 0 28px;
+      font: 500 clamp(48px, 8vw, 88px)/.9 var(--serif);
+      letter-spacing: -.035em;
+    }
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 22px;
+      padding: 23px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+    .copy-button {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 11px;
+    }
+    .copy-button:hover { color: var(--gold); }
+    .social-link { color: #66625B; font-size: 11px; }
+    .social-link:hover { color: var(--gold); }
+    .toast {
+      position: fixed;
+      z-index: 30;
+      right: 24px;
+      bottom: 24px;
+      padding: 11px 16px;
+      border-radius: 2px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 11px;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: .25s ease;
+    }
+    .toast.visible { opacity: 1; transform: translateY(0); }
+    .footer-note {
+      display: flex;
+      justify-content: space-between;
       gap: 20px;
+      padding-top: 20px;
+      color: #858078;
+      font-size: 9px;
     }
 
-    .media-card {
-background: var(--card);
-border: 1px solid var(--border);
-border-radius: 12px;
-padding: 12px;
-display: flex;
-flex-direction: column;
-min-width: 0;
-overflow: hidden;
-}
-.media-card.extra-item { display: none; }
-.video-grid.expanded .media-card.extra-item { display: flex; }
-.badge-row {
-display: flex;
-justify-content: space-between;
-align-items: center;
-margin-bottom: 10px;
-min-height: 24px;
-}
-.tag-badge {
-font-size: 0.72rem;
-font-weight: 600;
-text-transform: uppercase;
-letter-spacing: 0.06em;
-padding: 4px 10px;
-border-radius: 4px;
-background: var(--surface);
-color: var(--text);
-}
-.tag-badge.viral {
-background: var(--accent);
-color: #FFF;
-}
-/* YouTube 9:16 Shorts Container */
-.yt-vertical {
-position: relative;
-width: 100%;
-aspect-ratio: 9 / 16;
-border-radius: 8px;
-overflow: hidden;
-background: #000;
-}
-.yt-vertical iframe {
-position: absolute;
-inset: 0;
-width: 100%;
-height: 100%;
-border: 0;
-}
-/* Instagram Embed Normalization */
-.ig-wrap {
-width: 100%;
-overflow: hidden;
-display: flex;
-justify-content: center;
-}
-.ig-wrap blockquote.instagram-media,
-.ig-wrap iframe.instagram-media {
-margin: 0 !important;
-width: 100% !important;
-min-width: 0 !important;
-max-width: 100% !important;
-border-radius: 8px !important;
-box-shadow: none !important;
-}
-.toggle-wrap {
-margin-top: 24px;
-text-align: center;
-}
-/* Footer & Headshot CTA Card */
-footer {
-padding: 72px 0 56px;
-background: var(--surface);
-}
-.footer-cta-card {
-background: var(--card);
-border: 1px solid var(--border);
-border-radius: 18px;
-padding: 40px;
-display: grid;
-grid-template-columns: auto 1fr;
-gap: 32px;
-align-items: center;
-margin-bottom: 36px;
-}
-.footer-avatar {
-width: 112px;
-height: 112px;
-border-radius: 50%;
-object-fit: cover;
-object-position: center top;
-border: 2px solid var(--accent);
-display: block;
-}
-.footer-cta-content h2 {
-font-size: clamp(1.9rem, 3.6vw, 2.85rem);
-line-height: 1.12;
-margin-bottom: 10px;
-}
-.footer-cta-content p {
-color: var(--muted);
-max-width: 620px;
-margin-bottom: 22px;
-font-size: 0.96rem;
-}
-.contact-pills {
-display: flex;
-flex-wrap: wrap;
-gap: 12px;
-align-items: center;
-}
-.toast {
-position: fixed;
-bottom: 24px;
-right: 24px;
-background: var(--text);
-color: #FFF;
-padding: 12px 22px;
-border-radius: 8px;
-font-size: 0.875rem;
-opacity: 0;
-pointer-events: none;
-transform: translateY(10px);
-transition: all 0.25s ease;
-z-index: 999;
-}
-.toast.show {
-opacity: 1;
-transform: translateY(0);
-}
-.copyright {
-text-align: center;
-font-size: 0.82rem;
-color: var(--muted);
-}
-/* Tablet & Mobile Breakpoints */
-@media (max-width: 960px) {
-.hero-grid {
-grid-template-columns: 1fr;
-gap: 32px;
-}
-.hero-portrait-card {
-justify-self: start;
-max-width: 340px;
-}
-.roster-grid {
-grid-template-columns: 1fr;
-}
-.cap-grid {
-grid-template-columns: repeat(2, 1fr);
-}
-.cap-card,
-.cap-card:nth-child(4),
-.cap-card:nth-child(5) {
-grid-column: span 1;
-}
-.video-grid {
-grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-}
-@media (max-width: 640px) {
-.container {
-padding: 0 18px;
-}
-.nav-inner {
-height: 62px;
-}
-.brand-name {
-font-size: 1.2rem;
-}
-.nav-links a:not(.nav-cta) {
-display: none;
-}
-.hero {
-padding: 36px 0 48px;
-}
-.hero-portrait-card {
-max-width: 100%;
-}
-.hero-portrait-wrap {
-aspect-ratio: 1 / 1;
-}
-.hero-stats {
-grid-template-columns: 1fr;
-gap: 14px;
-}
-.stat-item {
-display: flex;
-align-items: baseline;
-gap: 10px;
-}
-.stat-item span {
-margin-top: 0;
-}
-.btn-group {
-flex-direction: column;
-}
-.btn-group .btn,
-.contact-pills .btn {
-width: 100%;
-}
-section {
-padding: 48px 0;
-}
-.cap-grid {
-grid-template-columns: 1fr;
-}
-.filter-bar {
-flex-wrap: nowrap;
-overflow-x: auto;
-padding-bottom: 8px;
--webkit-overflow-scrolling: touch;
-scrollbar-width: none;
-}
-.filter-bar::-webkit-scrollbar {
-display: none;
-}
-.video-grid {
-grid-template-columns: 1fr;
-gap: 18px;
-}
-.footer-cta-card {
-grid-template-columns: 1fr;
-padding: 28px 22px;
-text-align: center;
-justify-items: center;
-gap: 20px;
-}
-.contact-pills {
-width: 100%;
-flex-direction: column;
-}
-}
+    @media (max-width: 760px) {
+      :root { --page: min(100% - 36px, 600px); }
+      .nav { min-height: 66px; }
+      .nav-links { gap: 15px; }
+      .nav-links a { font-size: 10px; }
+      .nav-links a:nth-child(2), .nav-links a:nth-child(3) { display: none; }
+      .nav-links .nav-cta { padding: 9px 13px; }
+      .hero { min-height: auto; padding: 88px 0 65px; }
+      .hero h1 { font-size: clamp(56px, 15vw, 84px); }
+      .stats { gap: 12px; margin-top: 48px; }
+      .stat span { font-size: 9px; }
+      .section { padding: 76px 0; }
+      .section-heading { align-items: start; flex-direction: column; gap: 15px; margin-bottom: 34px; }
+      .section-heading h2 { font-size: 52px; }
+      .roster-grid { grid-template-columns: repeat(2, 1fr); }
+      .roster-card { min-height: 180px; padding: 21px 17px; }
+      .roster-card li { font-size: 20px; }
+      .workflow { grid-template-columns: repeat(2, 1fr); row-gap: 30px; }
+      .workflow article { padding: 0 16px 0 0; }
+      .workflow article + article { padding-left: 16px; }
+      .workflow article:nth-child(3) { padding-left: 0; border-left: 0; }
+      .campaign-top { grid-template-columns: 1fr; gap: 12px; }
+      .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .campaign { padding: 30px 0 36px; }
+    }
+    @media (max-width: 420px) {
+      :root { --page: calc(100% - 30px); }
+      .nav-links { gap: 11px; }
+      .nav-links a:first-child { display: none; }
+      .wordmark { font-size: 16px; }
+      .stats { grid-template-columns: 1fr; gap: 16px; }
+      .stat { display: flex; align-items: baseline; gap: 12px; }
+      .stat strong { min-width: 92px; }
+      .roster-grid { grid-template-columns: 1fr; }
+      .roster-card { min-height: 0; }
+      .video-grid { gap: 9px; }
+      .video-name { font-size: 9px; }
+      .contact-row { align-items: flex-start; flex-direction: column; }
+      .contact-actions { gap: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="wordmark" href="#top">[YOUR NAME]</a>
+      <div class="nav-links">
+        <a href="#brands">Brands</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#campaigns">Campaigns</a>
+        <a class="nav-cta" href="#contact">Let’s Talk <span class="arrow">↗</span></a>
+      </div>
+    </nav>
+  </div>
 
+  <main>
+    <header class="hero page" id="top">
+      <div class="hero-content">
+        <div class="eyebrow">Head of Social Media &amp; Brand Strategy · Freelance</div>
+        <h1>Creative Direction, Storytelling &amp; <em>Viral Growth</em> for Leading Fashion Brands.</h1>
+        <p class="hero-copy">End-to-end creative ideation, script writing, shoot direction, post-production collaboration, and paid amplification across Meta (Instagram) and YouTube.</p>
+        <div class="hero-actions">
+          <a class="button" href="#campaigns">Explore Campaigns <span class="arrow">↓</span></a>
+          <a class="button secondary" href="#contact">Book a Discovery Call <span class="arrow">↗</span></a>
+        </div>
+        <div class="stats" aria-label="Selected results">
+          <div class="stat"><strong>9.6M+</strong><span>Views on Single Viral Styling Short</span></div>
+          <div class="stat"><strong>9</strong><span>Leading Retail &amp; Apparel Brands</span></div>
+          <div class="stat"><strong>64+</strong><span>Featured Campaigns &amp; Films</span></div>
+        </div>
+      </div>
+    </header>
 
-Mahalakshmi R
+    <section class="section page" id="brands">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">Selected partnerships</div>
+          <h2 class="serif">Brands &amp; retail.</h2>
+        </div>
+        <p>A portfolio spanning heritage retail, contemporary apparel and evolving brand properties.</p>
+      </div>
+      <div class="roster-grid">
+        <article class="roster-card">
+          <h3>Heritage Fashion &amp; Retail</h3>
+          <ul>
+            <li>Pothys</li>
+            <li>Saratha’s <small>— Trichy</small></li>
+            <li>Sri Ganapathy Mart <small>— Coimbatore</small></li>
+          </ul>
+        </article>
+        <article class="roster-card">
+          <h3>Menswear &amp; Contemporary Apparel</h3>
+          <ul>
+            <li>Otto Menswear</li>
+            <li>Minister White <small>— Dhotis &amp; Shirts</small></li>
+          </ul>
+        </article>
+        <article class="roster-card">
+          <h3>Brand Properties &amp; Jewelry</h3>
+          <ul>
+            <li>Pothys Swarnamahal Digi Gold</li>
+            <li>Daughters of Pothys</li>
+            <li>Pillars of Pothys</li>
+          </ul>
+        </article>
+      </div>
+    </section>
 
-Brands
-Capabilities
-Campaigns
-Let's Talk ↗
+    <section class="section page" id="capabilities">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">From first thought to final frame</div>
+          <h2 class="serif">End-to-end capabilities.</h2>
+        </div>
+        <p>A connected creative process, built for the pace and personality of fashion and retail.</p>
+      </div>
+      <div class="workflow">
+        <article>
+          <div class="step-number">01</div>
+          <h3>Creative Ideation &amp; Script Writing</h3>
+          <p>Campaign concepting, cultural trend mapping, hook development, and script writing tailored for apparel and retail audiences.</p>
+        </article>
+        <article>
+          <div class="step-number">02</div>
+          <h3>Pre-Production &amp; Direction</h3>
+          <p>Shoot planning, casting and styling alignment, and on-set creative direction.</p>
+        </article>
+        <article>
+          <div class="step-number">03</div>
+          <h3>Post-Production Collaboration</h3>
+          <p>Hands-on collaboration with editors on pacing, visual storytelling, sound design, and final cuts.</p>
+        </article>
+        <article>
+          <div class="step-number">04</div>
+          <h3>Execution, Posting &amp; Boosting</h3>
+          <p>Channel execution, strategic posting, and targeted ad boosting via Meta (Instagram) and YouTube.</p>
+        </article>
+      </div>
+    </section>
 
+    <section class="section page" id="campaigns">
+      <div class="section-heading campaign-intro">
+        <div>
+          <div class="eyebrow">Selected work · 69 films</div>
+          <h2 class="serif">Campaigns &amp; moving image.</h2>
+          <div class="filters" role="group" aria-label="Filter campaigns">
+            <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All Work (69)</button>
+            <button class="filter-button" type="button" data-filter="flagship" aria-pressed="false">Flagship &amp; Festive</button>
+            <button class="filter-button" type="button" data-filter="heritage" aria-pressed="false">Heritage &amp; YouTube</button>
+            <button class="filter-button" type="button" data-filter="menswear" aria-pressed="false">Menswear</button>
+            <button class="filter-button" type="button" data-filter="regional" aria-pressed="false">Regional Retail</button>
+          </div>
+        </div>
+        <p>Short-form storytelling shaped for cultural relevance, brand affinity and discovery.</p>
+      </div>
+      <div id="campaign-list"></div>
+    </section>
 
-Head of Social & Brand Strategy · Freelance
-Creative Leadership & Viral Growth for Fashion Brands.
+    <section class="contact page" id="contact">
+      <div class="eyebrow">Let’s make something matter</div>
+      <h2>Let’s build your brand's next standout campaign.</h2>
+      <div class="contact-row">
+        <button class="copy-button" id="copy-email" type="button" data-email="your.email@example.com">Copy Email&nbsp; <span aria-hidden="true">↗</span></button>
+        <div class="contact-actions">
+          <a class="social-link" href="https://wa.me/" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+          <a class="social-link" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </div>
+      </div>
+      <div class="footer-note">
+        <span>© <span id="year"></span> [YOUR NAME]</span>
+        <span>Independent creative leadership · Fashion, culture &amp; retail</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied!</div>
+
+  <script>
+    const campaigns = [
+      {
+        number: "01",
+        title: "Campaign Master Shoots — Festive & Tentpole Flagships",
+        category: "flagship",
+        categoryLabel: "Flagship & Festive",
+        scope: "Creative Ideation, Script Writing, Pre-Production, On-Set Direction, Post-Production & Meta Boosting",
+        brief: "High-production seasonal and festive tentpole films crafted to capture cultural emotion, showcase apparel collections, and drive peak retail footfall.",
+        videos: [
+          { url: "https://www.instagram.com/reel/Dd3ZZ1FTFXg/", label: "Diwali Campaign" },
+          { url: "https://www.instagram.com/reel/Ddf84KtzHi-/", label: "Dussehra Campaign" },
+          { url: "https://www.instagram.com/reel/DaxZSA-yrss/", label: "Aadi Campaign" },
+          { url: "https://www.instagram.com/reel/DaR9jOWy1-l/", label: "Aadi Thiruvizha" },
+          { url: "https://www.instagram.com/reel/DgwTMZohnVU/", label: "Christmas Campaign" }
+        ]
+      },
+      {
+        number: "02",
+        title: "Pothys Official — YouTube Viral & Styling Concepts",
+        category: "heritage",
+        categoryLabel: "Heritage & YouTube",
+        scope: "Creative Ideation, Styling Concepts, Direction, Post-Production & YouTube Growth",
+        brief: "High-retention short-form fashion storytelling engineered for massive organic discovery on YouTube Shorts.",
+        videos: [
+          { url: "https://www.youtube-nocookie.com/embed/TGTlv5WYM3Q", label: "Featured styling concept", badge: "★ 9.6M+ Views · Styling Concept" },
+          { url: "https://www.youtube-nocookie.com/embed/nJQTA2dQmS0", label: "Styling concept", badge: "★ 9.6M Views · Styling Concept" },
+          { url: "https://www.youtube-nocookie.com/embed/uzv-j3u2DQw" },
+          { url: "https://www.youtube-nocookie.com/embed/noYkIHbxXn4" },
+          { url: "https://www.youtube-nocookie.com/embed/cChFESHEjfQ" },
+          { url: "https://www.youtube-nocookie.com/embed/oxuV01rfCVc" },
+          { url: "https://www.youtube-nocookie.com/embed/NIRrPvSR-fE" },
+          { url: "https://www.youtube-nocookie.com/embed/QWHMSeCMhGc" },
+          { url: "https://www.youtube-nocookie.com/embed/tehvteQUeLg" },
+          { url: "https://www.youtube-nocookie.com/embed/wXSGOjXa2sw" }
+        ]
+      },
+      {
+        number: "03",
+        title: "Daughters of Pothys",
+        category: "heritage",
+        categoryLabel: "Heritage & YouTube",
+        scope: "Brand Storytelling, Creative Ideation, Script Writing, Shoot Direction, Post-Production & Instagram Execution",
+        brief: "Community-led fashion and lifestyle storytelling celebrating modern women, heritage weaves, and contemporary styling.",
+        videos: [
+          { url: "https://www.instagram.com/reel/Dg45TgUzA-w/" },
+          { url: "https://www.instagram.com/reel/Dfmj_F8TtoT/" },
+          { url: "https://www.instagram.com/reel/Dey4bEOT8oF/" },
+          { url: "https://www.instagram.com/reel/DeRuGHWP7UI/" },
+          { url: "https://www.instagram.com/reel/DeCFRkaTJP4/" },
+          { url: "https://www.instagram.com/reel/Da7uV75z8FL/" },
+          { url: "https://www.instagram.com/reel/Da2uAK6TEAv/" },
+          { url: "https://www.instagram.com/reel/DWWB9rbhqr6/" },
+          { url: "https://www.instagram.com/reel/DVVtZaJEwbd/" },
+          { url: "https://www.instagram.com/reel/DTsVxJvD_8k/" }
+        ]
+      },
+      {
+        number: "04",
+        title: "Pillars of Pothys",
+        category: "heritage",
+        categoryLabel: "Heritage & YouTube",
+        scope: "Brand Equity, Concept Ideation, Script Writing, Direction & Instagram Execution",
+        brief: "Human-centric brand narratives spotlighting the people, craft, and heritage behind the retail institution.",
+        videos: [
+          { url: "https://www.instagram.com/reel/DafKnwsS-n-/", label: "Concept Ideation & Scripting" },
+          { url: "https://www.instagram.com/reel/DaM6ODThE5b/", label: "Buzzing Campaign" },
+          { url: "https://www.instagram.com/reel/Dg2NdIJS-BM/" },
+          { url: "https://www.instagram.com/reel/DgVDbaNSXVk/" },
+          { url: "https://www.instagram.com/reel/DgARNjkyFG5/" },
+          { url: "https://www.instagram.com/reel/DfuN9vyS6hQ/" },
+          { url: "https://www.instagram.com/reel/DerD4eXyPWS/" },
+          { url: "https://www.instagram.com/reel/DePMoklybJa/", badge: "Brand Storytelling" },
+          { url: "https://www.instagram.com/reel/DeJzJo5Sna-/", badge: "Brand Storytelling" }
+        ]
+      },
+      {
+        number: "05",
+        title: "Pothys Swarnamahal Digi Gold",
+        category: "flagship",
+        categoryLabel: "Flagship & Festive",
+        scope: "Creative Ideation, Script Writing, Direction, Pre & Post-Production, Publishing & Meta Boosting",
+        brief: "Translating traditional gold-buying trust into modern, hook-driven digital gold campaigns to drive consumer awareness and scheme adoption.",
+        videos: [
+          { url: "https://www.instagram.com/reel/Dg7N4xYNSDN/" },
+          { url: "https://www.instagram.com/reel/DgsJZ1yN2bn/" },
+          { url: "https://www.instagram.com/reel/DePKnSANbeZ/" },
+          { url: "https://www.instagram.com/reel/DcVxwLttkLL/" },
+          { url: "https://www.instagram.com/reel/Ddjm77cNMlO/" }
+        ]
+      },
+      {
+        number: "06",
+        title: "Otto Menswear",
+        category: "menswear",
+        categoryLabel: "Menswear",
+        scope: "Creative Ideation, Script Writing, Shoot Direction, Post-Production & Meta Boosting",
+        brief: "Sharp, contemporary menswear storytelling showcasing fit, styling versatility, and modern masculine aesthetics.",
+        videos: [
+          { url: "https://www.instagram.com/reel/DfOyaNAJE7e/" },
+          { url: "https://www.instagram.com/reel/DfOn0N2yX0R/" },
+          { url: "https://www.instagram.com/reel/DfHnOudobKO/" },
+          { url: "https://www.instagram.com/reel/DeqoMaaSrVd/" },
+          { url: "https://www.instagram.com/reel/DebMqxSB40q/" },
+          { url: "https://www.instagram.com/reel/Dd009oiMtRc/" }
+        ]
+      },
+      {
+        number: "07",
+        title: "Minister White — Dhotis & Shirts",
+        category: "menswear",
+        categoryLabel: "Menswear",
+        scope: "Creative Ideation, Script Writing, Direction, Post-Production & Meta Boosting",
+        brief: "Blending South Indian sartorial tradition with crisp contemporary styling for festive and everyday menswear.",
+        videos: [
+          { url: "https://www.instagram.com/reel/DfHjHDeht1a/" },
+          { url: "https://www.instagram.com/reel/DfE5J7gJ6Os/" },
+          { url: "https://www.instagram.com/reel/De8pQ3FgJqU/" },
+          { url: "https://www.instagram.com/reel/De_oog0zaGz/" },
+          { url: "https://www.instagram.com/reel/De6qzlBqHlI/" },
+          { url: "https://www.instagram.com/reel/De5zIfGNxVq/" },
+          { url: "https://www.instagram.com/reel/Dd-5z7Hvhav/" },
+          { url: "https://www.instagram.com/reel/DTVInA2jJyh/" },
+          { url: "https://www.instagram.com/reel/DIJhnrjy93l/" },
+          { url: "https://www.instagram.com/reel/DHhwDzbyLmT/" }
+        ]
+      },
+      {
+        number: "08",
+        title: "Sri Ganapathy Mart — Coimbatore",
+        category: "regional",
+        categoryLabel: "Regional Retail",
+        scope: "Visualisation, Creative Ideation, Script Writing, Production Direction & Meta Boosting",
+        brief: "High-impact regional retail storytelling and visual concepts engineered for Coimbatore's family shopping audience.",
+        videos: [
+          { url: "https://www.instagram.com/reel/DeitE4UJFi3/", label: "Visualisation & Ideation" },
+          { url: "https://www.instagram.com/reel/DfQ_84tzAfN/" },
+          { url: "https://www.instagram.com/reel/DfJSlOgpcas/" },
+          { url: "https://www.instagram.com/reel/DfBcGn7zKb2/" },
+          { url: "https://www.instagram.com/reel/De-9IWup3uO/" },
+          { url: "https://www.instagram.com/reel/De8g3MBzFml/" },
+          { url: "https://www.instagram.com/reel/DeecU8ZJWh_/" },
+          { url: "https://www.instagram.com/reel/DeRrpaeJp8_/", badge: "Creative Visualisation" },
+          { url: "https://www.instagram.com/reel/DeWr2tBpcsM/" }
+        ]
+      },
+      {
+        number: "09",
+        title: "Saratha’s — Trichy",
+        category: "regional",
+        categoryLabel: "Regional Retail",
+        scope: "Creative Ideation Only",
+        brief: "Conceptual hooks and campaign ideation crafted for one of Tamil Nadu's most iconic textile retailers.",
+        videos: [
+          { url: "https://www.instagram.com/reel/DeMs5z1J3wk/" },
+          { url: "https://www.instagram.com/reel/DYm7UpHTykA/" },
+          { url: "https://www.instagram.com/reel/DWT6JVAkwm7/" },
+          { url: "https://www.instagram.com/reel/DVm9rTeEwMR/" },
+          { url: "https://www.instagram.com/reel/DecPHGqTdkT/" }
+        ]
+      }
+    ];
+
+    const campaignList = document.getElementById("campaign-list");
+    const initialVisible = 6;
+
+    function videoCard(video) {
+      const isYouTube = video.url.includes("youtube-nocookie.com/embed/");
+      const badge = video.badge ? `<div class="viral-badge">${video.badge}</div>` : "";
+      const label = video.label ? `<div class="video-name">${video.label}</div>` : `<div class="video-name">&nbsp;</div>`;
+      const media = isYouTube
+        ? `<iframe src="${video.url}" title="${video.label || "YouTube Short"}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`
+        : `<blockquote class="instagram-media" data-instgrm-permalink="${video.url}" data-instgrm-version="14"><a href="${video.url}" target="_blank" rel="noopener noreferrer">View this post on Instagram</a></blockquote>`;
+      return `<article class="video-card">${badge}<div class="video-frame">${media}</div>${label}</article>`;
+    }
+
+    campaigns.forEach((campaign) => {
+      const section = document.createElement("section");
+      section.className = "campaign";
+      section.dataset.category = campaign.category;
+      const visibleCount = Math.min(initialVisible, campaign.videos.length);
+      const shownVideos = campaign.videos.slice(0, visibleCount);
+      section.innerHTML = `
+        <div class="campaign-top">
+          <div>
+            <div class="campaign-title-line">
+              <span class="campaign-number">${campaign.number}</span>
+              <h3>${campaign.title}</h3>
+            </div>
+            <div class="campaign-meta">${campaign.categoryLabel}</div>
+            <span class="scope">${campaign.scope}</span>
+          </div>
+          <p class="campaign-brief">${campaign.brief}</p>
+        </div>
+        <div class="video-grid">${shownVideos.map(videoCard).join("")}</div>
+        <button class="show-all" type="button" ${campaign.videos.length <= initialVisible ? "hidden" : ""} aria-expanded="false">
+          Show All ${campaign.videos.length} Videos +
+        </button>
+      `;
+      const showButton = section.querySelector(".show-all");
+      showButton.addEventListener("click", () => {
+        const grid = section.querySelector(".video-grid");
+        const remaining = campaign.videos.slice(initialVisible);
+        grid.insertAdjacentHTML("beforeend", remaining.map(videoCard).join(""));
+        showButton.hidden = true;
+        showButton.setAttribute("aria-expanded", "true");
+        processInstagramEmbeds();
+      });
+      campaignList.appendChild(section);
+    });
+
+    let instagramScriptLoaded = false;
+    function processInstagramEmbeds() {
+      if (window.instgrm && window.instgrm.Embeds) {
+        window.instgrm.Embeds.process();
+      } else if (instagramScriptLoaded) {
+        document.querySelector('script[src*="instagram.com/embed.js"]')
+          ?.addEventListener("load", () => window.instgrm?.Embeds?.process(), { once: true });
+      }
+    }
+    document.querySelector('script[src*="instagram.com/embed.js"]')
+      ?.addEventListener("load", () => {
+        instagramScriptLoaded = true;
+        processInstagramEmbeds();
+      }, { once: true });
+
+    document.querySelectorAll(".filter-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        const filter = button.dataset.filter;
+        document.querySelectorAll(".filter-button").forEach((item) => {
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+        document.querySelectorAll(".campaign").forEach((section) => {
+          section.hidden = filter !== "all" && section.dataset.category !== filter;
+        });
+      });
+    });
+
+    const toast = document.getElementById("toast");
+    const copyButton = document.getElementById("copy-email");
+    let toastTimer;
+    copyButton.addEventListener("click", async () => {
+      const email = copyButton.dataset.email;
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch {
+        const temporaryInput = document.createElement("textarea");
+        temporaryInput.value = email;
+        temporaryInput.style.position = "fixed";
+        temporaryInput.style.opacity = "0";
+        document.body.appendChild(temporaryInput);
+        temporaryInput.select();
+        document.execCommand("copy");
+        temporaryInput.remove();
+      }
+      toast.classList.add("visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("visible"), 1800);
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+  <script async src="https://www.instagram.com/embed.js"></script>
+</body>
+</html>
