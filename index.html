@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FAF9F6">
   <meta name="description" content="Creative direction, social storytelling and brand strategy for leading fashion and retail brands.">
-  <title>[YOUR NAME] — Social Media & Brand Strategy</title>
+  <title>Mahalakshmi R — Social Media & Brand Strategy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -24,7 +24,7 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
       background: var(--paper);
@@ -33,7 +33,9 @@
       font-size: 14px;
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
+    img { max-width: 100%; }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; }
     .page { width: var(--page); margin-inline: auto; }
@@ -111,12 +113,34 @@
       align-items: center;
       padding: 96px 0 70px;
     }
-    .hero-content { max-width: 930px; }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      align-items: center;
+      gap: 56px;
+    }
+    .hero-content { max-width: 930px; min-width: 0; }
+    .headshot {
+      order: 2;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 3px;
+      border: 1px solid var(--line);
+      background: var(--sand);
+    }
+    .hero-name {
+      margin: 0 0 14px;
+      font: 500 22px/1.1 var(--serif);
+      letter-spacing: .02em;
+    }
     .hero h1 {
       max-width: 930px;
       margin: 24px 0 22px;
-      font: 500 clamp(58px, 9.5vw, 112px)/.86 var(--serif);
+      font: 500 clamp(44px, 8vw, 96px)/.9 var(--serif);
       letter-spacing: -.045em;
+      overflow-wrap: break-word;
     }
     .hero h1 em { color: var(--gold); font-weight: 400; }
     .hero-copy {
@@ -159,7 +183,7 @@
       margin-bottom: 4px;
       font: 500 clamp(26px, 3.4vw, 38px)/1 var(--serif);
     }
-    .stat span { color: var(--muted); font-size: 10px; letter-spacing: .03em; }
+    .stat span { color: var(--muted); font-size: 11px; letter-spacing: .03em; }
 
     /* Brand roster */
     .roster-grid {
@@ -192,13 +216,13 @@
     /* Capabilities */
     .workflow {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       border-top: 1px solid var(--line);
     }
-    .workflow article { padding: 24px 24px 0 0; }
-    .workflow article + article { padding-left: 24px; border-left: 1px solid var(--line); }
+    .workflow article { padding: 24px 20px 0 0; }
+    .workflow article + article { padding-left: 20px; border-left: 1px solid var(--line); }
     .step-number { color: var(--gold); font: 500 28px/1 var(--serif); }
-    .workflow h3 { margin: 23px 0 12px; font: 500 25px/1.08 var(--serif); }
+    .workflow h3 { margin: 23px 0 12px; font: 500 24px/1.08 var(--serif); }
     .workflow p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
 
     /* Campaigns */
@@ -216,7 +240,8 @@
       background: transparent;
       color: #625F59;
       cursor: pointer;
-      font-size: 10px;
+      font-size: 11px;
+      white-space: nowrap;
       transition: .2s ease;
     }
     .filter-button:hover, .filter-button[aria-pressed="true"] {
@@ -239,21 +264,23 @@
     .campaign-title-line { display: flex; align-items: baseline; gap: 14px; }
     .campaign-number { color: var(--gold); font: 500 18px/1 var(--serif); }
     .campaign h3 { margin: 0; font: 500 clamp(28px, 4vw, 40px)/1 var(--serif); }
-    .campaign-meta { margin-top: 12px; color: var(--gold); font-size: 9px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; }
+    .campaign-meta { margin-top: 12px; color: var(--gold); font-size: 10px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; }
     .campaign-brief { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.85; }
     .scope {
       display: inline-block;
       margin-top: 12px;
-      padding: 5px 9px;
+      padding: 5px 10px;
       border: 1px solid var(--line);
-      border-radius: 999px;
+      border-radius: 14px;
       color: #66625B;
-      font-size: 9px;
+      font-size: 10px;
+      line-height: 1.5;
       letter-spacing: .04em;
     }
     .video-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
       gap: 18px;
     }
     .video-card {
@@ -273,6 +300,8 @@
       border-radius: 3px;
       background: var(--sand);
     }
+    /* Instagram embeds size themselves; a fixed ratio would crop them on narrow screens */
+    .video-frame.ig { aspect-ratio: auto; min-height: 420px; }
     .video-frame iframe {
       display: block;
       width: 100%;
@@ -290,16 +319,17 @@
       background: var(--sand) !important;
       overflow: hidden !important;
     }
-    .video-frame blockquote.instagram-media iframe {
+    .video-frame.ig iframe.instagram-media {
       width: 100% !important;
+      min-width: 0 !important;
       max-width: 100% !important;
-      height: 100% !important;
+      height: auto;
     }
     .video-name {
       min-height: 24px;
       padding-top: 8px;
       color: #5D5952;
-      font-size: 10px;
+      font-size: 11px;
     }
     .viral-badge {
       display: inline-flex;
@@ -310,20 +340,20 @@
       border-radius: 2px;
       background: var(--gold);
       color: #fff;
-      font-size: 9px;
+      font-size: 10px;
       font-weight: 600;
       letter-spacing: .04em;
     }
     .show-all {
       display: block;
       margin: 23px auto 0;
-      padding: 11px 18px;
+      padding: 12px 20px;
       border: 1px solid var(--line);
       border-radius: 999px;
       background: transparent;
       color: var(--ink);
       cursor: pointer;
-      font-size: 10px;
+      font-size: 11px;
       transition: .2s ease;
     }
     .show-all:hover { border-color: var(--gold); color: var(--gold); }
@@ -337,7 +367,7 @@
     .contact h2 {
       max-width: 800px;
       margin: 15px 0 28px;
-      font: 500 clamp(48px, 8vw, 88px)/.9 var(--serif);
+      font: 500 clamp(40px, 8vw, 88px)/.92 var(--serif);
       letter-spacing: -.035em;
     }
     .contact-row {
@@ -352,15 +382,15 @@
     }
     .contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
     .copy-button {
-      padding: 0;
+      padding: 8px 0;
       border: 0;
       background: transparent;
       color: var(--ink);
       cursor: pointer;
-      font-size: 11px;
+      font-size: 12px;
     }
     .copy-button:hover { color: var(--gold); }
-    .social-link { color: #66625B; font-size: 11px; }
+    .social-link { padding: 8px 0; color: #66625B; font-size: 12px; }
     .social-link:hover { color: var(--gold); }
     .toast {
       position: fixed;
@@ -381,49 +411,73 @@
     .footer-note {
       display: flex;
       justify-content: space-between;
-      gap: 20px;
+      flex-wrap: wrap;
+      gap: 8px 20px;
       padding-top: 20px;
       color: #858078;
-      font-size: 9px;
+      font-size: 10px;
     }
 
+    @media (max-width: 1000px) {
+      .workflow { grid-template-columns: repeat(2, 1fr); border-top: 0; column-gap: 24px; }
+      .workflow article,
+      .workflow article + article { padding: 24px 0 28px; border-left: 0; border-top: 1px solid var(--line); }
+    }
+    @media (max-width: 860px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 32px; }
+      .headshot { order: -1; width: 150px; aspect-ratio: 1 / 1; border-radius: 50%; }
+    }
     @media (max-width: 760px) {
       :root { --page: min(100% - 36px, 600px); }
-      .nav { min-height: 66px; }
-      .nav-links { gap: 15px; }
-      .nav-links a { font-size: 10px; }
-      .nav-links a:nth-child(2), .nav-links a:nth-child(3) { display: none; }
-      .nav-links .nav-cta { padding: 9px 13px; }
-      .hero { min-height: auto; padding: 88px 0 65px; }
-      .hero h1 { font-size: clamp(56px, 15vw, 84px); }
+      .nav { min-height: 60px; flex-wrap: wrap; gap: 0 16px; padding: 8px 0; }
+      .nav-links { gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
+      .nav-links a { font-size: 11px; padding: 6px 0; }
+      .nav-links .nav-cta { padding: 8px 13px; }
+      .hero { min-height: auto; padding: 56px 0 56px; }
+      .hero-copy { font-size: 14px; }
       .stats { gap: 12px; margin-top: 48px; }
-      .stat span { font-size: 9px; }
-      .section { padding: 76px 0; }
+      .stat span { font-size: 10px; }
+      .section { padding: 72px 0; }
       .section-heading { align-items: start; flex-direction: column; gap: 15px; margin-bottom: 34px; }
-      .section-heading h2 { font-size: 52px; }
+      .section-heading h2 { font-size: clamp(38px, 11vw, 52px); }
       .roster-grid { grid-template-columns: repeat(2, 1fr); }
       .roster-card { min-height: 180px; padding: 21px 17px; }
       .roster-card li { font-size: 20px; }
-      .workflow { grid-template-columns: repeat(2, 1fr); row-gap: 30px; }
-      .workflow article { padding: 0 16px 0 0; }
-      .workflow article + article { padding-left: 16px; }
-      .workflow article:nth-child(3) { padding-left: 0; border-left: 0; }
       .campaign-top { grid-template-columns: 1fr; gap: 12px; }
+      .campaign-title-line { flex-wrap: wrap; gap: 8px 12px; }
       .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
       .campaign { padding: 30px 0 36px; }
+      /* filters scroll sideways in one row instead of stacking */
+      .filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        margin-inline: -18px;
+        padding: 2px 18px 8px;
+        scrollbar-width: none;
+      }
+      .filters::-webkit-scrollbar { display: none; }
+      .toast { right: 16px; left: 16px; bottom: 16px; text-align: center; }
+    }
+    @media (max-width: 560px) {
+      /* Instagram embeds are unreadable at half width; show one per row */
+      .video-grid { grid-template-columns: 1fr; gap: 22px; }
+      .video-frame.ig { min-height: 480px; }
+      .video-name { font-size: 12px; }
+    }
+    @media (max-width: 520px) {
+      .workflow { grid-template-columns: 1fr; }
+      .roster-grid { grid-template-columns: 1fr; }
+      .roster-card { min-height: 0; }
     }
     @media (max-width: 420px) {
       :root { --page: calc(100% - 30px); }
-      .nav-links { gap: 11px; }
-      .nav-links a:first-child { display: none; }
-      .wordmark { font-size: 16px; }
+      .nav { justify-content: center; }
+      .nav-links { justify-content: center; gap: 12px; }
+      .wordmark { font-size: 16px; width: 100%; text-align: center; }
       .stats { grid-template-columns: 1fr; gap: 16px; }
       .stat { display: flex; align-items: baseline; gap: 12px; }
       .stat strong { min-width: 92px; }
-      .roster-grid { grid-template-columns: 1fr; }
-      .roster-card { min-height: 0; }
-      .video-grid { gap: 9px; }
-      .video-name { font-size: 9px; }
+      .hero-actions .button { width: 100%; }
       .contact-row { align-items: flex-start; flex-direction: column; }
       .contact-actions { gap: 14px; }
     }
@@ -435,7 +489,7 @@
 <body>
   <div class="nav-wrap">
     <nav class="nav" aria-label="Main navigation">
-      <a class="wordmark" href="#top">[YOUR NAME]</a>
+      <a class="wordmark" href="#top">Mahalakshmi R</a>
       <div class="nav-links">
         <a href="#brands">Brands</a>
         <a href="#capabilities">Capabilities</a>
@@ -447,19 +501,24 @@
 
   <main>
     <header class="hero page" id="top">
-      <div class="hero-content">
-        <div class="eyebrow">Head of Social Media &amp; Brand Strategy · Freelance</div>
-        <h1>Creative Direction, Storytelling &amp; <em>Viral Growth</em> for Leading Fashion Brands.</h1>
-        <p class="hero-copy">End-to-end creative ideation, script writing, shoot direction, post-production collaboration, and paid amplification across Meta (Instagram) and YouTube.</p>
-        <div class="hero-actions">
-          <a class="button" href="#campaigns">Explore Campaigns <span class="arrow">↓</span></a>
-          <a class="button secondary" href="#contact">Book a Discovery Call <span class="arrow">↗</span></a>
+      <div class="hero-inner">
+        <div class="hero-content">
+          <p class="hero-name">Mahalakshmi R</p>
+          <div class="eyebrow">Head of Social Media &amp; Brand Strategy · Freelance</div>
+          <h1>Creative Direction, Storytelling &amp; <em>Viral Growth</em> for Leading Fashion Brands.</h1>
+          <p class="hero-copy">End-to-end creative ideation, script writing, shoot direction, post-production collaboration, and paid amplification across Meta (Instagram) and YouTube.</p>
+          <div class="hero-actions">
+            <a class="button" href="#campaigns">Explore Campaigns <span class="arrow">↓</span></a>
+            <a class="button secondary" href="#contact">Book a Discovery Call <span class="arrow">↗</span></a>
+            <a class="button secondary" href="https://www.linkedin.com/in/mahalakshmi-ramasubramanian-053a75186/" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arrow">↗</span></a>
+          </div>
+          <div class="stats" aria-label="Selected results">
+            <div class="stat"><strong>9.6M+</strong><span>Views on Single Viral Styling Short</span></div>
+            <div class="stat"><strong>9</strong><span>Leading Retail &amp; Apparel Brands</span></div>
+            <div class="stat"><strong>64+</strong><span>Featured Campaigns &amp; Films</span></div>
+          </div>
         </div>
-        <div class="stats" aria-label="Selected results">
-          <div class="stat"><strong>9.6M+</strong><span>Views on Single Viral Styling Short</span></div>
-          <div class="stat"><strong>9</strong><span>Leading Retail &amp; Apparel Brands</span></div>
-          <div class="stat"><strong>64+</strong><span>Featured Campaigns &amp; Films</span></div>
-        </div>
+        <img class="headshot" src="headshot.jpg" alt="Portrait of Mahalakshmi R" width="600" height="750" fetchpriority="high">
       </div>
     </header>
 
@@ -527,16 +586,21 @@
           <h3>Execution, Posting &amp; Boosting</h3>
           <p>Channel execution, strategic posting, and targeted ad boosting via Meta (Instagram) and YouTube.</p>
         </article>
+        <article>
+          <div class="step-number">05</div>
+          <h3>Influencer Marketing</h3>
+          <p>Creator selection, briefing and collaboration to extend campaign reach through authentic voices that resonate with fashion and retail audiences.</p>
+        </article>
       </div>
     </section>
 
     <section class="section page" id="campaigns">
       <div class="section-heading campaign-intro">
         <div>
-          <div class="eyebrow">Selected work · 69 films</div>
+          <div class="eyebrow">Selected work · 73 films</div>
           <h2 class="serif">Campaigns &amp; moving image.</h2>
           <div class="filters" role="group" aria-label="Filter campaigns">
-            <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All Work (69)</button>
+            <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All Work (73)</button>
             <button class="filter-button" type="button" data-filter="flagship" aria-pressed="false">Flagship &amp; Festive</button>
             <button class="filter-button" type="button" data-filter="heritage" aria-pressed="false">Heritage &amp; YouTube</button>
             <button class="filter-button" type="button" data-filter="menswear" aria-pressed="false">Menswear</button>
@@ -552,14 +616,14 @@
       <div class="eyebrow">Let’s make something matter</div>
       <h2>Let’s build your brand's next standout campaign.</h2>
       <div class="contact-row">
-        <button class="copy-button" id="copy-email" type="button" data-email="your.email@example.com">Copy Email&nbsp; <span aria-hidden="true">↗</span></button>
+        <button class="copy-button" id="copy-email" type="button" data-email="mailmaha6796@gmail.com">Copy Email&nbsp; <span aria-hidden="true">↗</span></button>
         <div class="contact-actions">
-          <a class="social-link" href="https://wa.me/" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
-          <a class="social-link" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a class="social-link" href="https://wa.me/919344823768?s=t" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+          <a class="social-link" href="https://www.linkedin.com/in/mahalakshmi-ramasubramanian-053a75186/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         </div>
       </div>
       <div class="footer-note">
-        <span>© <span id="year"></span> [YOUR NAME]</span>
+        <span>© <span id="year"></span> Mahalakshmi R</span>
         <span>Independent creative leadership · Fashion, culture &amp; retail</span>
       </div>
     </section>
@@ -621,7 +685,11 @@
           { url: "https://www.instagram.com/reel/Da2uAK6TEAv/" },
           { url: "https://www.instagram.com/reel/DWWB9rbhqr6/" },
           { url: "https://www.instagram.com/reel/DVVtZaJEwbd/" },
-          { url: "https://www.instagram.com/reel/DTsVxJvD_8k/" }
+          { url: "https://www.instagram.com/reel/DTsVxJvD_8k/" },
+          { url: "https://www.instagram.com/reel/DfhKeu7TFDT/" },
+          { url: "https://www.instagram.com/reel/DfCWEZZz_wS/" },
+          { url: "https://www.instagram.com/reel/Deb314Hz_gR/" },
+          { url: "https://www.instagram.com/reel/Dd9AL0dTnzc/" }
         ]
       },
       {
@@ -740,7 +808,7 @@
       const media = isYouTube
         ? `<iframe src="${video.url}" title="${video.label || "YouTube Short"}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`
         : `<blockquote class="instagram-media" data-instgrm-permalink="${video.url}" data-instgrm-version="14"><a href="${video.url}" target="_blank" rel="noopener noreferrer">View this post on Instagram</a></blockquote>`;
-      return `<article class="video-card">${badge}<div class="video-frame">${media}</div>${label}</article>`;
+      return `<article class="video-card">${badge}<div class="video-frame${isYouTube ? "" : " ig"}">${media}</div>${label}</article>`;
     }
 
     campaigns.forEach((campaign) => {
